@@ -7,7 +7,7 @@
   padding: 1rem 1.5rem;
   border-radius: 12px;
   font-family: 'Inter', sans-serif;
-  font-size: 1rem;
+  font-size: 0.9rem;
   max-width: 300px;
   position: fixed;
   top: 30px;
@@ -35,5 +35,30 @@
   100% {
     opacity: 0;
     transform: translateY(-10px);
+  }
+}
+
+@keyframes slideFadeInOutCenter {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+  10%, 90% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -10px);
+  }
+}
+
+@media (max-width: 810px) {
+  .notification {
+    left: 50%;
+    right: auto;
+    top: 30px;
+    transform: translate(-50%, 0);
+    animation: slideFadeInOutCenter 4s ease-in-out forwards;
   }
 }

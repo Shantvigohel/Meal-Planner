@@ -78,7 +78,7 @@ button get_info:hover {
     align-items: stretch;
   }
   
-  button {
+  button get_info {
     margin-top: 1rem;
   }
 }

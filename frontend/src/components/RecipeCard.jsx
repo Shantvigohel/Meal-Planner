@@ -4,6 +4,20 @@ import '../style/RecipeCard.css';
 
 const RecipeCard = ({ recipe }) => {
   const [showModal, setShowModal] = useState(false);
+
+  const formatSteps = (text) => {
+    const sentences = text.split('.').map(s => s.trim()).filter(Boolean);
+    const result = [];
+
+    for (let i = 0; i < sentences.length; i += 2) {
+      let step = sentences[i];
+      if (sentences[i + 1]) step += '. ' + sentences[i + 1];
+      result.push(step + '.');
+    }
+
+    return result;
+  };
+
   return (
     <>
       <div className="recipe-card" onClick={() => setShowModal(true)}>
@@ -18,14 +32,18 @@ const RecipeCard = ({ recipe }) => {
       {showModal && (
         <div className="modal-overlay" onClick={() => setShowModal(false)}>
           <div className="modal-content" onClick={(e) => e.stopPropagation()}>
-            <button className="close-button" onClick={() => setShowModal(false)}><i class="fas fa-times"></i></button>
-            <h2 className="modal-title">{recipe.name}</h2>
+            <div className="modal-header">
+              <h2 className="modal-title">{recipe.name}</h2>
+              <button className="close-button" onClick={() => setShowModal(false)}><i className="fas fa-times"></i></button>
+            </div>
             <p><strong>Ingredients:</strong></p>
             <p>{recipe.ingredients}</p>
             <p><strong>Calories:</strong> {recipe.calories}</p>
             <p><strong>Protein:</strong> {recipe.protein}g</p>
             <p><strong>Steps:</strong></p>
-            <p>{recipe.steps}</p>
+            {formatSteps(recipe.steps).map((line, index) => (
+              <p key={index}>{line}</p>
+            ))}
           </div>
         </div>
       )}

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import TargetInput from '../components/TargetInput';
 import RecipeList from '../components/RecipeList';
 import Notification from '../components/notification';
+import logo from '../assets/icon.png';
 import '../style/Home.css';
 
 const Home = () => {
@@ -23,11 +24,7 @@ const Home = () => {
     }
 
     const numericValue = parseFloat(targetValue);
-    if (numericValue > 700) {
-      setNotification('Please enter a value less than or equal to 700 for better results.');
-      return;
-    }
-
+    
     try {
       const response = await fetch(`${BASE_URL}/predict`, {
         method: 'POST',
@@ -53,7 +50,10 @@ const Home = () => {
 
   return (
     <div className="home-container">
-      <h1 className="app-title">Meal Planner</h1>
+      <h1 className="app-title">
+        <img src={logo} alt="Meal Planner Logo" className="logo-img" />
+        Meal Planner
+      </h1>
 
       {notification && (
         <Notification message={notification} onClose={() => setNotification('')} />

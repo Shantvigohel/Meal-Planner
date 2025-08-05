@@ -8,7 +8,7 @@ const RecipeList = ({ recipes }) => {
     return (
       <div className="empty-message-container">
         <p className="empty-message">
-          No recipes to show. Start by entering a target value.
+          No recipes to show. Start by selecting a nutritional target and amount.
         </p>
       </div>
     );
