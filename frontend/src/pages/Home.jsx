@@ -1,4 +1,3 @@
-// src/pages/Home.jsx
 import React, { useState } from 'react';
 import TargetInput from '../components/TargetInput';
 import RecipeList from '../components/RecipeList';
@@ -8,6 +7,11 @@ import '../style/Home.css';
 const Home = () => {
   const [recipes, setRecipes] = useState([]);
   const [notification, setNotification] = useState('');
+
+  // Dynamically choose base URL
+  const BASE_URL = window.location.hostname === 'localhost'
+    ? import.meta.env.VITE_API_BASE_URL
+    : import.meta.env.VITE_API_PROD_URL;
 
   const handleSearch = async (targetType, targetValue) => {
     setRecipes([]);
@@ -25,7 +29,7 @@ const Home = () => {
     }
 
     try {
-      const response = await fetch('http://127.0.0.1:5000/predict', {
+      const response = await fetch(`${BASE_URL}/predict`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

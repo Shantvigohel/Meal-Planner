@@ -1,18 +1,30 @@
 from flask import Flask, request, jsonify
 from flask_cors import CORS
-import sys
+from dotenv import load_dotenv
 import os
+import sys
 
-# === Path config ===
+# === Load environment variables ===
+load_dotenv()
+
+# === Setup path for script import ===
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 SCRIPTS_DIR = os.path.join(BASE_DIR, "scripts")
 sys.path.append(SCRIPTS_DIR)
 
 from predict_dish import get_top_recipes
 
+# === Create Flask app ===
 app = Flask(__name__)
-CORS(app, resources={r"/*": {"origins": "*"}})
 
+# === Read allowed origins from .env ===
+raw_origins = os.getenv("ALLOWED_ORIGINS", "")
+allowed_origins = [origin.strip() for origin in raw_origins.split(",") if origin.strip()]
+
+# === Configure CORS ===
+CORS(app, resources={r"/*": {"origins": allowed_origins}}, supports_credentials=True)
+
+# === Routes ===
 @app.route("/predict", methods=["POST"])
 def predict():
     data = request.get_json()
@@ -34,5 +46,6 @@ def predict():
         print("Prediction error:", e)
         return jsonify({"error": str(e)}), 500
 
+# === Run the app ===
 if __name__ == "__main__":
     app.run(debug=True)
