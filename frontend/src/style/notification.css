@@ -1,0 +1,39 @@
+/* src/style/notification.css */
+
+.notification {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem 1.5rem;
+  border-radius: 12px;
+  font-family: 'Inter', sans-serif;
+  font-size: 1rem;
+  max-width: 300px;
+  position: fixed;
+  top: 30px;
+  right: 30px;
+  background-color: #e0f7f1;
+  color: #1b1b1b;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  animation: slideFadeInOutTopFast 4s ease-in-out forwards;
+  z-index: 999;
+}
+
+.message {
+  text-align: center;
+}
+
+@keyframes slideFadeInOutTopFast {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  10%, 90% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+}

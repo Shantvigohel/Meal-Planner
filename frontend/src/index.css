@@ -1,0 +1,47 @@
+/* Global styles - add this to your main CSS file or create a separate index.css */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  background-color: #1a1a1a;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  min-height: 100vh;
+  width: 100%;
+}
+
+#root {
+  background-color: #1a1a1a;
+  min-height: 100vh;
+  width: 100%;
+}
+
+/* Ensure all text inputs and selects have consistent styling */
+input, select, textarea {
+  font-family: inherit;
+}
+
+/* Remove any default margins/padding that might create white spaces */
+body {
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Transparent scrollbar styling */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+/* Firefox scrollbar */
+html {
+  scrollbar-width: none;
+}
